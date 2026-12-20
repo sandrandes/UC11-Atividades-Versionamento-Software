@@ -19,10 +19,12 @@ public class conectaDAO {
     
     public Connection connectDB(){
         Connection conn = null;
+        String url = "jdbc:mysql://localhost:3306/uc11?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Cuiaba";
+        String user = "root";
+        String password = "*********";
         
-        try {
-        
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=");
+        try {            
+            conn = DriverManager.getConnection(url, user, password);
             
         } catch (SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
