@@ -11,6 +11,8 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Adm
  */
+import javax.swing.JOptionPane;
+
 public class listagemVIEW extends javax.swing.JFrame {
 
     /**
@@ -136,17 +138,55 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        int id = -1;
+        int linhaSelecionada = listaProdutos.getSelectedRow();
+
+        if (linhaSelecionada != -1) {
+            Object valorId = listaProdutos.getValueAt(linhaSelecionada, 0);
+            try {
+                id = Integer.parseInt(String.valueOf(valorId).trim());
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "ID inválido na linha selecionada.", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } else {
+            String textoId = id_produto_venda.getText().trim();
+            if (textoId.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Selecione um produto na tabela ou informe o ID.", "Atenção", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            try {
+                id = Integer.parseInt(textoId);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Digite um ID numérico válido.", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
+        int confirmacao = JOptionPane.showConfirmDialog(
+            this,
+            "Confirmar a venda do produto ID " + id + "?",
+            "Confirmar venda",
+            JOptionPane.YES_NO_OPTION
+        );
+        if (confirmacao != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        boolean vendeu = new ProdutosDAO().venderProduto(id);
+
+        if (vendeu) {
+            JOptionPane.showMessageDialog(this, "Produto marcado como Vendido com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            id_produto_venda.setText("");
+            listarProdutos();
+        } else {
+            JOptionPane.showMessageDialog(this, "Não foi possível atualizar o status do produto.", "Erro", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        vendasVIEW telaVendas = new vendasVIEW();
+        telaVendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
