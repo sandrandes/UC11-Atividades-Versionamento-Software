@@ -52,12 +52,14 @@ public class ProdutosDAO {
         
         ArrayList<ProdutosDTO> lista = new ArrayList<>();
         String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
-        conn = new conectaDAO().connectDB();
+        Connection conn = new conectaDAO().connectDB();
 
         if (conn == null) {
             return lista;
         }
 
+        PreparedStatement prep = null;
+        ResultSet resultset = null;
         try {
             prep = conn.prepareStatement(sql);
             resultset = prep.executeQuery();
@@ -74,15 +76,20 @@ public class ProdutosDAO {
             JOptionPane.showMessageDialog(null, "Erro ao listar produtos: " + erro.getMessage());
         } finally {
             try {
-                if (resultset != null) resultset.close();
-                if (prep != null) prep.close();
-                if (conn != null) conn.close();
+                if (resultset != null) {
+                    resultset.close();
+                }
+                if (prep != null) {
+                    prep.close();
+                }
+                if (conn != null) {
+                    conn.close();
+                }
             } catch (SQLException e) {
                 JOptionPane.showMessageDialog(null, "Erro ao fechar conexão: " + e.getMessage());
             }
         }
 
-        listagem = lista;
         return lista;
     }
         
